@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "workflow.file-manager",
+  "name": "File management",
+  "description": "File Explorer browses, copies and organizes files and folders.",
+  "category": "files",
+  "windows_component": {
+    "name": "File Explorer",
+    "relationship": "workflow_alternative",
+    "removal_supported": false
+  },
+  "alternatives": [
+    {
+      "id": "files",
+      "name": "Files",
+      "repository_url": "https://github.com/files-community/Files",
+      "project_url": "https://files.community/",
+      "license_spdx": "MIT AND MPL-2.0",
+      "license_url": "https://github.com/files-community/Files/blob/main/LICENSE-MPL",
+      "license_note": "The repository ships both MIT and MPL-2.0 texts. ReWin has not determined which parts each one covers.",
+      "software_type": "open_source",
+      "package_manager": "winget",
+      "package_id": "FilesCommunity.Files",
+      "supported_actions": [
+        "install"
+      ],
+      "status": "available",
+      "risk": "low",
+      "elevation": "possible",
+      "supported_windows": {
+        "min_build": 22000,
+        "architectures": [
+          "x64"
+        ]
+      },
+      "notes": [
+        "File Explorer stays installed and is still used by Windows and by other apps' open and save dialogs.",
+        "winget also installs the Microsoft runtime packages that Files depends on."
+      ],
+      "follow_ups": [],
+      "last_reviewed": "2026-12-27"
+    }
+  ]
+}

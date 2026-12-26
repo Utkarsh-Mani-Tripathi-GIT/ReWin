@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "shell.taskbar",
+  "name": "Taskbar",
+  "description": "The taskbar shows running and pinned apps, the clock and the notification area.",
+  "category": "shell",
+  "windows_component": {
+    "name": "Taskbar",
+    "relationship": "shell_integration",
+    "removal_supported": false
+  },
+  "alternatives": [
+    {
+      "id": "explorerpatcher",
+      "name": "ExplorerPatcher",
+      "repository_url": "https://github.com/valinet/ExplorerPatcher",
+      "project_url": "https://github.com/valinet/ExplorerPatcher",
+      "license_spdx": "GPL-2.0",
+      "license_url": "https://github.com/valinet/ExplorerPatcher/blob/HEAD/LICENSE",
+      "license_note": null,
+      "software_type": "open_source",
+      "package_manager": "winget",
+      "package_id": "valinet.ExplorerPatcher",
+      "supported_actions": [],
+      "status": "research_only",
+      "risk": "high",
+      "elevation": "possible",
+      "supported_windows": {
+        "min_build": 22000,
+        "architectures": [
+          "x64"
+        ]
+      },
+      "notes": [
+        "ExplorerPatcher changes how the Windows shell runs. After a Windows update, the taskbar or desktop may stop working.",
+        "ReWin has not tested it, so installation is not offered."
+      ],
+      "follow_ups": [],
+      "last_reviewed": "2026-12-27"
+    }
+  ]
+}

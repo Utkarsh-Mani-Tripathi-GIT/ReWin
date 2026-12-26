@@ -1,0 +1,49 @@
+[package]
+name = "rewin"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95" # Required by eframe 0.38.
+description = "Open-source Windows customization orchestrator. Your Windows. Your rules."
+license = "MIT"
+repository = "https://github.com/YuraAmirov/ReWin"
+publish = false
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = [
+    "accesskit",
+    "clipboard",
+    "default_fonts",
+    "system_fonts",
+    "wgpu_no_default_features",
+] }
+rfd = { version = "0.18.0", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+time = { version = "0.3", features = ["formatting", "macros", "parsing"] }
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std"] }
+
+# Only here to choose the graphics backend for eframe; keep the version equal to eframe's. DirectX 12
+# works on every Windows 11 PC, including VMs. Do not enable Vulkan: eframe would prefer it, and some
+# Intel drivers crash the process when it starts.
+wgpu = { version = "30.0.2", default-features = false, features = ["dx12", "std", "wgsl"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Wdk_System_SystemServices",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+egui_kittest = { version = "0.38.1", features = ["wgpu"] }
+
+[lints.rust]
+unsafe_code = "deny"
+
+[profile.release]
+lto = "thin"
+strip = true

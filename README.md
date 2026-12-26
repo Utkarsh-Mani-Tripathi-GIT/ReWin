@@ -1,0 +1,72 @@
+# ReWin
+
+**Your Windows. Your rules.**
+
+ReWin is an open-source Windows customization orchestrator. It shows what a Windows feature does,
+suggests an alternative, and installs that alternative only after you review and confirm the change.
+
+ReWin is not a debloater or an optimizer. It never selects, installs or removes anything by itself.
+
+> **Status: early development.** There is no release yet. See the [plan](docs/PLAN.md).
+
+## What it does
+
+- Lists 13 Windows features with an alternative for each. 11 of the alternatives can be installed.
+- Shows the license, risk, administrator rights and rollback limits before you decide.
+- Installs one app at a time through Windows Package Manager (`winget`).
+- Keeps a history of every change on your PC.
+- Exports and imports your choices. Importing never installs anything.
+
+ReWin has no account and no telemetry. It goes online only through `winget`, when you open your plan
+or install something. It cannot disable or remove Windows components.
+
+## Build and run
+
+You need Windows 11 x64, [Rust](https://rustup.rs), and Visual Studio Build Tools with the
+**Desktop development with C++** workload.
+
+```powershell
+cargo run --release
+```
+
+## Test
+
+```powershell
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all
+```
+
+These tests use a fake package manager and change nothing on your PC. Three more are opt-in:
+
+```powershell
+# Check the catalog and the install arguments against the real winget. Installs nothing.
+cargo test winget -- --ignored --nocapture
+
+# Save pictures of the main screens to target\screenshots.
+cargo test screenshots -- --ignored
+```
+
+## How it is built
+
+| Module | Role |
+|---|---|
+| `catalog` | Loads and checks the entries in [catalog/features](catalog/README.md) |
+| `planner` | Turns choices into a plan, and a confirmation into a single-use approval |
+| `executor` | Runs one approved change and records the result |
+| `winget` | The only code that starts a process |
+| `platform` | Windows detection, and opening links and Settings pages |
+| `app` | The interface |
+
+The executor accepts only an approval that comes from the confirmation dialog. An approval cannot be
+copied, and running it uses it up.
+
+## Your data
+
+ReWin writes two files, both in `%LOCALAPPDATA%\ReWin`: `history.jsonl` and `rewin.log`. Delete the
+folder to remove them.
+
+## License
+
+ReWin is available under the [MIT License](LICENSE). The apps in its catalog have their own licenses.
+ReWin is not affiliated with them or with Microsoft.

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "workflow.clipboard",
+  "name": "Clipboard history",
+  "description": "Windows keeps a short history of copied items, opened with Win+V.",
+  "category": "productivity",
+  "windows_component": {
+    "name": "Clipboard history (Win+V)",
+    "relationship": "workflow_alternative",
+    "removal_supported": false
+  },
+  "alternatives": [
+    {
+      "id": "ditto",
+      "name": "Ditto",
+      "repository_url": "https://github.com/sabrogden/Ditto",
+      "project_url": "https://sabrogden.github.io/Ditto/",
+      "license_spdx": "GPL-3.0",
+      "license_url": "https://github.com/sabrogden/Ditto/blob/HEAD/LICENSE",
+      "license_note": null,
+      "software_type": "open_source",
+      "package_manager": "winget",
+      "package_id": "Ditto.Ditto",
+      "supported_actions": [
+        "install"
+      ],
+      "status": "available",
+      "risk": "low",
+      "elevation": "required",
+      "supported_windows": {
+        "min_build": 22000,
+        "architectures": [
+          "x64"
+        ]
+      },
+      "notes": [
+        "Installing Ditto does not turn off Windows clipboard history. Both can run together.",
+        "Ditto saves what you copy to a local database, which can include passwords."
+      ],
+      "follow_ups": [
+        {
+          "text": "Turn Windows clipboard history on or off.",
+          "settings_page": "clipboard"
+        }
+      ],
+      "last_reviewed": "2026-12-27"
+    }
+  ]
+}

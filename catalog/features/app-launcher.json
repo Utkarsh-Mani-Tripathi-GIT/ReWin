@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "workflow.app-launcher",
+  "name": "App launcher and quick search",
+  "description": "The Start menu search box finds apps, settings, files and web results.",
+  "category": "productivity",
+  "windows_component": {
+    "name": "Start menu search",
+    "relationship": "workflow_alternative",
+    "removal_supported": false
+  },
+  "alternatives": [
+    {
+      "id": "flow-launcher",
+      "name": "Flow Launcher",
+      "repository_url": "https://github.com/Flow-Launcher/Flow.Launcher",
+      "project_url": "https://www.flowlauncher.com",
+      "license_spdx": "MIT",
+      "license_url": "https://github.com/Flow-Launcher/Flow.Launcher/blob/HEAD/LICENSE",
+      "license_note": null,
+      "software_type": "open_source",
+      "package_manager": "winget",
+      "package_id": "Flow-Launcher.Flow-Launcher",
+      "supported_actions": [
+        "install"
+      ],
+      "status": "available",
+      "risk": "low",
+      "elevation": "not_expected",
+      "supported_windows": {
+        "min_build": 22000,
+        "architectures": [
+          "x64"
+        ]
+      },
+      "notes": [
+        "Flow Launcher is a separate launcher. It does not replace the Windows Search index or the Start menu.",
+        "Its plugins are third-party code. ReWin does not review them."
+      ],
+      "follow_ups": [],
+      "last_reviewed": "2026-12-27"
+    }
+  ]
+}

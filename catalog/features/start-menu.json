@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "shell.start-menu",
+  "name": "Start menu",
+  "description": "The Start menu lists pinned and installed apps and holds the power controls.",
+  "category": "shell",
+  "windows_component": {
+    "name": "Start menu",
+    "relationship": "shell_integration",
+    "removal_supported": false
+  },
+  "alternatives": [
+    {
+      "id": "open-shell",
+      "name": "Open-Shell",
+      "repository_url": "https://github.com/Open-Shell/Open-Shell-Menu",
+      "project_url": "https://open-shell.github.io/Open-Shell-Menu/",
+      "license_spdx": "MIT",
+      "license_url": "https://github.com/Open-Shell/Open-Shell-Menu/blob/master/LICENSE",
+      "license_note": null,
+      "software_type": "open_source",
+      "package_manager": "winget",
+      "package_id": "Open-Shell.Open-Shell-Menu",
+      "supported_actions": [],
+      "status": "research_only",
+      "risk": "high",
+      "elevation": "required",
+      "supported_windows": {
+        "min_build": 22000,
+        "architectures": [
+          "x64"
+        ]
+      },
+      "notes": [
+        "Open-Shell hooks into the Windows shell. A Windows update can break it or change how it behaves.",
+        "ReWin has not tested it, so installation is not offered."
+      ],
+      "follow_ups": [],
+      "last_reviewed": "2026-12-27"
+    }
+  ]
+}

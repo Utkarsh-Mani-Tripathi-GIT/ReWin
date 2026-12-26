@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "workflow.screenshots",
+  "name": "Screenshots and screen capture",
+  "description": "Snipping Tool captures the screen as an image or video and offers basic annotation.",
+  "category": "productivity",
+  "windows_component": {
+    "name": "Snipping Tool",
+    "relationship": "workflow_alternative",
+    "removal_supported": false
+  },
+  "alternatives": [
+    {
+      "id": "sharex",
+      "name": "ShareX",
+      "repository_url": "https://github.com/ShareX/ShareX",
+      "project_url": "https://getsharex.com/",
+      "license_spdx": "GPL-3.0",
+      "license_url": "https://github.com/ShareX/ShareX/blob/HEAD/LICENSE.txt",
+      "license_note": null,
+      "software_type": "open_source",
+      "package_manager": "winget",
+      "package_id": "ShareX.ShareX",
+      "supported_actions": [
+        "install"
+      ],
+      "status": "available",
+      "risk": "low",
+      "elevation": "possible",
+      "supported_windows": {
+        "min_build": 22000,
+        "architectures": [
+          "x64"
+        ]
+      },
+      "notes": [
+        "Installing ShareX does not remove Snipping Tool.",
+        "Windows may keep the Print Screen key assigned to Snipping Tool until you change it.",
+        "ShareX can upload captures to online services. Check its upload settings before you use it."
+      ],
+      "follow_ups": [
+        {
+          "text": "Decide whether the Print Screen key opens Snipping Tool.",
+          "settings_page": "keyboard_accessibility"
+        }
+      ],
+      "last_reviewed": "2026-12-27"
+    }
+  ]
+}

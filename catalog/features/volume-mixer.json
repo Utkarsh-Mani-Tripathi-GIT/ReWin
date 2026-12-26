@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "workflow.volume-mixer",
+  "name": "Per-app volume",
+  "description": "The Windows volume mixer sets the output device and volume for each app.",
+  "category": "system",
+  "windows_component": {
+    "name": "Volume mixer",
+    "relationship": "workflow_alternative",
+    "removal_supported": false
+  },
+  "alternatives": [
+    {
+      "id": "eartrumpet",
+      "name": "EarTrumpet",
+      "repository_url": "https://github.com/File-New-Project/EarTrumpet",
+      "project_url": "https://eartrumpet.app",
+      "license_spdx": "LicenseRef-EarTrumpet",
+      "license_url": "https://github.com/File-New-Project/EarTrumpet/blob/master/LICENSE",
+      "license_note": "MIT text preceded by a clause that excludes three named companies, so ReWin does not label it open source.",
+      "software_type": "source_available",
+      "package_manager": "winget",
+      "package_id": "File-New-Project.EarTrumpet",
+      "supported_actions": [
+        "install"
+      ],
+      "status": "available",
+      "risk": "low",
+      "elevation": "not_expected",
+      "supported_windows": {
+        "min_build": 22000,
+        "architectures": [
+          "x64"
+        ]
+      },
+      "notes": [
+        "EarTrumpet adds its own icon to the notification area. The Windows volume icon stays."
+      ],
+      "follow_ups": [],
+      "last_reviewed": "2026-12-27"
+    }
+  ]
+}

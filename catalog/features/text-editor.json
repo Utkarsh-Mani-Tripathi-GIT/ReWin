@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "workflow.text-editor",
+  "name": "Text editing",
+  "description": "Notepad opens and edits plain text files.",
+  "category": "productivity",
+  "windows_component": {
+    "name": "Notepad",
+    "relationship": "workflow_alternative",
+    "removal_supported": false
+  },
+  "alternatives": [
+    {
+      "id": "notepad-plus-plus",
+      "name": "Notepad++",
+      "repository_url": "https://github.com/notepad-plus-plus/notepad-plus-plus",
+      "project_url": "https://notepad-plus-plus.org/",
+      "license_spdx": "GPL-3.0-or-later",
+      "license_url": "https://github.com/notepad-plus-plus/notepad-plus-plus/blob/HEAD/LICENSE",
+      "license_note": null,
+      "software_type": "open_source",
+      "package_manager": "winget",
+      "package_id": "Notepad++.Notepad++",
+      "supported_actions": [
+        "install"
+      ],
+      "status": "available",
+      "risk": "low",
+      "elevation": "required",
+      "supported_windows": {
+        "min_build": 22000,
+        "architectures": [
+          "x64"
+        ]
+      },
+      "notes": [
+        "Installing Notepad++ does not remove Notepad or change which app opens text files."
+      ],
+      "follow_ups": [
+        {
+          "text": "Choose which file types open in Notepad++ yourself, in Windows Settings.",
+          "settings_page": "default_apps"
+        }
+      ],
+      "last_reviewed": "2026-12-27"
+    }
+  ]
+}
