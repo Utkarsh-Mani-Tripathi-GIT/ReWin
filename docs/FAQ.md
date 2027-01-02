@@ -2,13 +2,14 @@
 
 ## Does ReWin debloat Windows or remove built-in apps?
 
-No. ReWin does not remove or disable Windows components. Installing an alternative leaves the
-original Windows feature in place.
+No. ReWin does not currently remove or disable Windows components. Installing an alternative
+leaves the original Windows feature in place.
 
 ## Does ReWin remove Copilot or other AI features?
 
-No. Removing Copilot or other Windows AI features is outside ReWin's current scope. ReWin does
-not have a supported, documented Windows API for making those changes.
+No. Removing Copilot or other Windows AI features is outside ReWin's current scope. Under
+[ReWin's operation policy](../AGENTS.md#declarative-operation-model), `DisableSupportedFeature` stays
+unimplemented until the specific Windows feature has a documented, supported API and a rollback plan.
 
 ## Does ReWin disable Windows telemetry?
 
@@ -16,8 +17,8 @@ No. Changing Windows telemetry settings is outside ReWin's scope.
 
 ## Does ReWin replace Windows Search or remove Bing results from Start?
 
-No. Flow Launcher is a separate launcher. It does not replace the Windows Search index or Start
-menu, and installing it does not remove Bing results from Start.
+No. Flow Launcher is a separate launcher. It does not replace the Windows Search index or the
+Start menu.
 
 ## What does ReWin actually do?
 
